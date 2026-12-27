@@ -1,0 +1,195 @@
+{
+ "btType": "BTMFeature-134",
+ "subFeatures": [],
+ "name": "Tube Converter 1",
+ "parameters": [
+  {
+   "btType": "BTMParameterQueryList-148",
+   "queries": [],
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "filter": {
+    "btType": "BTEntityTypeFilter-124",
+    "entityType": "BODY"
+   },
+   "parameterId": "body"
+  },
+  {
+   "btType": "BTMParameterQuantity-147",
+   "isInteger": false,
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": 0.0,
+   "units": "",
+   "expression": "0.125 in",
+   "parameterId": "wall"
+  },
+  {
+   "btType": "BTMParameterBoolean-144",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": true,
+   "parameterId": "do_holes"
+  },
+  {
+   "btType": "BTMParameterQueryList-148",
+   "queries": [],
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "filter": {
+    "btType": "BTEntityTypeFilter-124",
+    "entityType": "EDGE"
+   },
+   "parameterId": "directionHint"
+  },
+  {
+   "btType": "BTMParameterQueryList-148",
+   "queries": [],
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "filter": {
+    "btType": "BTEntityTypeFilter-124",
+    "entityType": "FACE"
+   },
+   "parameterId": "excRegions"
+  },
+  {
+   "btType": "BTMParameterEnum-145",
+   "namespace": "d95c00401c440b44ad8799ef5::v1d9814e7ff78c4f88411a2f8::e7f62400703032fab9a7a3320::mc288a22a315fb9e7bc3bf9fe",
+   "enumName": "TwoInStyle",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": "CUSTOM",
+   "parameterId": "TwoInStyle"
+  },
+  {
+   "btType": "BTMParameterEnum-145",
+   "namespace": "d95c00401c440b44ad8799ef5::v1d9814e7ff78c4f88411a2f8::e7f62400703032fab9a7a3320::mc288a22a315fb9e7bc3bf9fe",
+   "enumName": "OneInStyle",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": "ONEROW",
+   "parameterId": "OneInStyle"
+  },
+  {
+   "btType": "BTMParameterBoolean-144",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": true,
+   "parameterId": "mike"
+  },
+  {
+   "btType": "BTMParameterQuantity-147",
+   "isInteger": false,
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": 0.0,
+   "units": "",
+   "expression": "0.5 in",
+   "parameterId": "holeSpacing"
+  },
+  {
+   "btType": "BTMParameterQuantity-147",
+   "isInteger": false,
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": 0.0,
+   "units": "",
+   "expression": "1 in",
+   "parameterId": "rowDist"
+  },
+  {
+   "btType": "BTMParameterQuantity-147",
+   "isInteger": false,
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": 0.0,
+   "units": "",
+   "expression": "0.201 in",
+   "parameterId": "myHoleSize"
+  },
+  {
+   "btType": "BTMParameterQuantity-147",
+   "isInteger": false,
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": 0.0,
+   "units": "",
+   "expression": "0 in",
+   "parameterId": "holeMargin"
+  },
+  {
+   "btType": "BTMParameterEnum-145",
+   "namespace": "d95c00401c440b44ad8799ef5::v1d9814e7ff78c4f88411a2f8::e7f62400703032fab9a7a3320::mc288a22a315fb9e7bc3bf9fe",
+   "enumName": "PatternBase",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": "AUTO",
+   "parameterId": "patternBase"
+  },
+  {
+   "btType": "BTMParameterQueryList-148",
+   "queries": [],
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "filter": {
+    "btType": "BTEntityTypeFilter-124",
+    "entityType": "FACE"
+   },
+   "parameterId": "fixedFace"
+  },
+  {
+   "btType": "BTMParameterQuantity-147",
+   "isInteger": false,
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": 0.0,
+   "units": "",
+   "expression": "0.313 in",
+   "parameterId": "patternOfs"
+  },
+  {
+   "btType": "BTMParameterQuantity-147",
+   "isInteger": false,
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": 0.0,
+   "units": "",
+   "expression": "0 in",
+   "parameterId": "marginOffset"
+  },
+  {
+   "btType": "BTMParameterEnum-145",
+   "namespace": "d95c00401c440b44ad8799ef5::v1d9814e7ff78c4f88411a2f8::e7f62400703032fab9a7a3320::mc288a22a315fb9e7bc3bf9fe",
+   "enumName": "MAXStyle",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": "NORMAL",
+   "parameterId": "maxStyle"
+  },
+  {
+   "btType": "BTMParameterBoolean-144",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": false,
+   "parameterId": "is_custom_name"
+  },
+  {
+   "btType": "BTMParameterString-149",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": "",
+   "parameterId": "custom_name"
+  },
+  {
+   "btType": "BTMParameterBoolean-144",
+   "libraryRelationType": "DEFAULT",
+   "parameterName": "",
+   "value": false,
+   "parameterId": "is_metric_name"
+  }
+ ],
+ "namespace": "d95c00401c440b44ad8799ef5::v1d9814e7ff78c4f88411a2f8::e7f62400703032fab9a7a3320::mc288a22a315fb9e7bc3bf9fe",
+ "featureType": "myFeature",
+ "parameterLibraries": []
+}
