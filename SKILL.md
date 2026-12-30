@@ -40,7 +40,7 @@ The rules change every season. Take sizes, weights and scoring only from the cur
 1. List every custom part with its material, stock size, thickness, and the machine that makes it.
 2. Every entry must match something the team has said it has, or a similar part of similar size on a robot it built. "Probably" is not a match.
 3. If one does not match, in this order: redesign it as flat plate or tube, replace it with a bought part, or stop and ask. Do not model it and mention the problem later.
-4. Watch for the usual offenders: welds, bends, plate outside the stock range or bigger than the machine can cut (4099: 24 x 20 in), pockets on two faces, angled holes, turned shafts, tapped shaft ends, and unusual materials.
+4. Watch for the usual offenders: welds, bends, plate outside the stock range or bigger than the machine can cut (4099: 24 x 20 in, except its ordered pans), pockets on two faces, angled holes, turned shafts, tapped shaft ends, and unusual materials.
 5. A famous team using a part is not evidence that this team can make it.
 
 Include the list in the handoff.

@@ -26,7 +26,7 @@ Sources:
 | Add flywheel inertia | 254: steel flywheel geared up 52:14 from the roller (p. 17). 2910: flywheel at 6.7:1 | Buy it, as the team has done before. Check the rated speed first |
 | Cut friction at the fast end | 1690 puts 3 mm GT2 belts, large pulleys or gears on the first stage. 2910 found chain ran freer than belt on its feeder | Both are stock. They disagree on belt against chain, so spin-test on your parts |
 | Make gear and pulley pairs share one plate | 1690: both ends located by the same plate, close to the base of the shaft, with the motor boss held tightly | Ideal for flat plate. Bore the boss and bearing holes in one setup |
-| Put a smooth skin under the robot | 254: 1/16 in UHMW under an aluminum pan (p. 12). 2910: polycarbonate under the chassis | 1/8 in polycarbonate, in pieces no bigger than 24 x 20 in. UHMW is not on the shop list, so ask |
+| Put a smooth skin under the robot | 254: 1/16 in UHMW under an aluminum pan (p. 12). 2910: polycarbonate under the chassis | The team's ordered steel bellypan does this job. Keep its underside free of screw heads and edges that catch |
 | Keep service parts reachable | 254: battery at the front under a hinged floor, main breaker on a module (p. 12). 2910 requires key electronics reachable within 30 seconds | Directly. Make it a requirement in step 1 |
 | Block CAD first | 4414 models power transmission and critical geometry exactly, leaves plate shapes simple, and builds final parts on top of the blocks | Directly. Fits step 4 of the workflow |
 | Build a rough robot early | 254 built an AlphaBot in 2 weeks to test the architecture and give software a robot (p. 20) | If budget and people allow. Ask |
