@@ -20,6 +20,7 @@ The rules change every season. Take sizes, weights and scoring only from the cur
 | Checking or reviewing any design | `references/verification.md` |
 | Building or editing in Onshape through the API | `references/onshape-api.md` |
 | Anything for Team 4099 | `references/team-4099.md` |
+| Borrowing ideas from top teams | `references/top-teams-2026.md` |
 | A worked example, with what went wrong | `references/case-study-2026.md` |
 
 ## Workflow
@@ -31,6 +32,18 @@ The rules change every season. Take sizes, weights and scoring only from the cur
 5. **Test the risky idea before detailing it.** Game-piece flow and shot geometry can be simulated in minutes. Do this before adding hardware, because it can change the whole layout.
 6. **Build, then check in every position.** See the checklist below.
 7. **Hand over honestly.** List what is not modeled, what is only simulated, and which prototype could still kill the design.
+
+## Buildable check
+
+**Never put a custom part in CAD that the team cannot make.** Get the team's machines and stock first (for 4099: `references/team-4099.md`, Shop limits). If they are unknown, ask before modeling. Do this before detailing, and again on the finished parts list.
+
+1. List every custom part with its material, stock size, thickness, and the machine that makes it.
+2. Every entry must match something the team has said it has, or a similar part of similar size on a robot it built. "Probably" is not a match.
+3. If one does not match, in this order: redesign it as flat plate or tube, replace it with a bought part, or stop and ask. Do not model it and mention the problem later.
+4. Watch for the usual offenders: welds, bends, plate outside the stock range, pockets on two faces, angled holes, turned shafts, tapped shaft ends, and unusual materials.
+5. A famous team using a part is not evidence that this team can make it.
+
+Include the list in the handoff.
 
 ## Lessons that cost the most to learn
 
@@ -61,6 +74,7 @@ Go through this before calling a robot finished. Each item was missed at least o
 - [ ] Cameras can see what they aim at
 - [ ] Weight includes an allowance for wiring and hardware
 - [ ] Every vented plate has a weight reason; intake and other impact parts are solid
+- [ ] Every custom part passed the buildable check, with its stock and machine listed
 
 ## Scripts
 

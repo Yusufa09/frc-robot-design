@@ -30,9 +30,9 @@ MK5n [doc: swervedrivespecialties.com/products/mk5n-swerve-module and its Layout
 - Steering needs a Kraken X44. Drive can be a Kraken X60, NEO or NEO Vortex.
 - Drive ratios R1 7.03, R2 6.03, R3 5.27. Free speed with a Kraken X60 on FOC: 14.4, 16.8, 19.2 ft/s.
 - About 5.9 lb each, ready to run.
-- Ramp clearance: TBD, test with the real model using the formula below. A riser kit raises the chassis 1 in. [doc: andymark.com/products/sds-mk5-riser-kit]
+- Ramps: Team 254 says standard MK5n modules with 2 in tall rails cross the 2026 Bump (6.513 in tall, 15 degree ramps) well enough. [doc: 254 2026 binder p. 12; 2026 manual section 5.5] The clearance formula below assumes nothing scrapes, so it is stricter than that. Test other ramps with the real model. A riser kit raises the chassis 1 in. [doc: andymark.com/products/sds-mk5-riser-kit]
 
-MK4n, from the vendor-library model with 4 in wheels [CAD]. **The two floor heights here are suspect:** they are exactly 1 in below the MK5n's, while SDS says its modules share one frame-to-floor height. Remeasure before using them or the ridge result:
+MK4n, from the vendor-library model with 4 in wheels [CAD]. **The two floor heights here are suspect:** they are exactly 1 in below the MK5n's, while SDS says its modules share one frame-to-floor height. Remeasure before using them. The ridge result below is doubtful for the same reason:
 - Top of the module 6.8 in above the floor. Highest near the wheel, lower over the motors.
 - Measured from the outer frame corner, it takes 9.0 in along one side and 6.7 in along the other, so opposite corners differ. Check both.
 - Wheel center is 2.6 in in from each outer edge.
@@ -55,7 +55,7 @@ Frame tubes: 2x1 in, 1/8 in wall for the outer frame, because of collisions. [do
 ## 5. Materials
 From FRCDesign's materials page [doc: frcdesign.org/design-handbook/structure/materials]:
 - 1/16 in aluminum for light supports and pans, 1/8 in for structural plates and gussets, 1/4 in for high loads.
-- 1/4 in polycarbonate for parts that take hits outside the frame. Keep threadlocker away from polycarbonate.
+- 1/4 in polycarbonate for parts that take hits outside the frame. For intake arms and linkages compare aluminum first: Team 2910's polycarbonate linkages snapped in a 2026 match and it rebuilt them in aluminum. [doc: chiefdelphi.com/t/521705, post 17] Keep threadlocker away from polycarbonate.
 - 6061-T6 for most parts, 7075 for high loads.
 
 ### Venting (lightening pockets)
