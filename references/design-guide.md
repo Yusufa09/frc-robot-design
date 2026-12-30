@@ -21,7 +21,18 @@ Basis for each number is in brackets: **[CAD]** measured from vendor models, **[
 - Leave a straight path out for the battery before filling the middle with electronics.
 
 ## 3. Swerve and frame
-MK4n, from the vendor-library model with 4 in wheels [CAD]:
+MK5n [doc: swervedrivespecialties.com/products/mk5n-swerve-module and its Layout Drawing REV 1]:
+- Top of the module 6.17 in above the floor with screws, 5.94 in without.
+- Measured from the outer frame corner, it takes 7.50 in along one side and 5.00 in along the other. The mounting flanges reach 6.25 in along both.
+- It comes in mirrored A and B layouts, so adjacent corners differ. Order and model both.
+- Wheel center is about 2.6 in in from each outer edge. [scaled from the drawing, not a printed dimension]
+- Bottom plate is 1.44 in above the floor. The main plate sits on top of the frame tube at 3.75 in, so a 2 in tall tube has its bottom at 1.75 in.
+- Steering needs a Kraken X44. Drive can be a Kraken X60, NEO or NEO Vortex.
+- Drive ratios R1 7.03, R2 6.03, R3 5.27. Free speed with a Kraken X60 on FOC: 14.4, 16.8, 19.2 ft/s.
+- About 5.9 lb each, ready to run.
+- Ramp clearance: TBD, test with the real model using the formula below. A riser kit raises the chassis 1 in. [doc: andymark.com/products/sds-mk5-riser-kit]
+
+MK4n, from the vendor-library model with 4 in wheels [CAD]. **The two floor heights here are suspect:** they are exactly 1 in below the MK5n's, while SDS says its modules share one frame-to-floor height. Remeasure before using them or the ridge result:
 - Top of the module 6.8 in above the floor. Highest near the wheel, lower over the motors.
 - Measured from the outer frame corner, it takes 9.0 in along one side and 6.7 in along the other, so opposite corners differ. Check both.
 - Wheel center is 2.6 in in from each outer edge.
