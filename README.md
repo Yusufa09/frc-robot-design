@@ -23,7 +23,7 @@ Then ask about any FRC robot or mechanism, or type `/frc-robot-design`.
 | `references/team-4099.md` | Team 4099's shop limits and design habits |
 | `references/top-teams-2026.md` | Habits from top 2026 robots, filtered for what 4099 can build |
 | `references/case-study-2026.md` | A worked example, including what went wrong |
-| `scripts/` | Spacing math, ball flow, stress, collision checks and an Onshape builder |
+| `scripts/` | Part search, FRCDesign FeatureScripts, spacing math, ball flow, stress, collision checks and an Onshape builder |
 | `assets/` | Onshape part references and settings |
 
 ## Using it for another team

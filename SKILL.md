@@ -1,6 +1,6 @@
 ---
 name: frc-robot-design
-description: Design, CAD, check or review FIRST Robotics Competition (FRC) robots and mechanisms, including swerve drivetrains, intakes, hoppers, indexers, shooters, elevators, arms and climbers. Use this skill whenever the user mentions FRC, a robot for a FIRST season or offseason, game manual strategy, robot archetypes, Onshape for robotics, MKCad, Tube Converter, swerve modules, Kraken motors, belt or gear spacing, or asks to CAD, review, or find problems in a competition robot, even if they only ask about one part. Also use it for anything about Team 4099's robots or design style.
+description: Design, CAD, check or review FIRST Robotics Competition (FRC) robots and mechanisms, including swerve drivetrains, intakes, hoppers, indexers, shooters, elevators, arms and climbers. Use this skill whenever the user mentions FRC, a robot for a FIRST season or offseason, game manual strategy, robot archetypes, Onshape for robotics, MKCad, FRCDesignLib, Tube Converter, swerve modules, Kraken motors, belt or gear spacing, or asks to CAD, review, or find problems in a competition robot, even if they only ask about one part. Also use it for anything about Team 4099's robots or design style.
 ---
 
 # FRC robot design
@@ -18,7 +18,7 @@ The rules change every season. Take sizes, weights and scoring only from the cur
 |---|---|
 | Choosing an archetype, laying out or sizing a mechanism | `references/design-guide.md` |
 | Checking or reviewing any design | `references/verification.md` |
-| Building or editing in Onshape through the API | `references/onshape-api.md` |
+| Building or editing in Onshape, or finding a purchased part | `references/onshape-api.md` |
 | Anything for Team 4099 | `references/team-4099.md` |
 | Borrowing ideas from top teams | `references/top-teams-2026.md` |
 | A worked example, with what went wrong | `references/case-study-2026.md` |
@@ -78,7 +78,7 @@ Go through this before calling a robot finished. Each item was missed at least o
 
 ## Scripts
 
-In `scripts/`. Run them with `scripts/` on the Python path. `frc_math.py` and `onshape_client.py` need nothing extra; the others list what they need at the top.
+In `scripts/`. Run them with `scripts/` on the Python path. `frc_math.py`, `find_part.py`, `frc_features.py` and `onshape_client.py` need nothing extra; the others list what they need at the top.
 
 | Script | Use |
 |---|---|
@@ -86,6 +86,8 @@ In `scripts/`. Run them with `scripts/` on the Python path. `frc_math.py` and `o
 | `ball_flow.py` | Physics check that balls move through a path instead of stalling |
 | `plate_fea.py` | Stress in a flat plate from its sketch |
 | `assembly_check.py` | Overlaps in every pose, and whether a part can be lifted out |
+| `find_part.py` | Find any part in FRCDesignLib, which replaced MKCad, ready to insert. No API calls |
+| `frc_features.py` | FRCDesign's FeatureScripts: tube, shafts, gears, belts, pulleys, bearing holes, lightening |
 | `onshape_client.py`, `onshape_cad.py` | Build editable features, assemblies and working joints in Onshape |
 
 ## Reporting
