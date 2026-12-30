@@ -10,9 +10,10 @@ Run these in order. The early ones are cheap and can change everything.
 ## 2. Geometry
 1. Export the full assembly once and run `assembly_check.py check` with a pose for every mechanism.
 2. In each pose, read "moved N parts" and the extent. Purchased parts have vendor names, so a name filter leaves motors and screws behind. Use an `inside` box.
-3. Test removal of the battery and anything serviced between matches, with the access panel open and closed. The closed test should fail; if it passes, the test is not working.
-4. Compare the count of parts in the assembly with the count you meant to insert.
-5. Real overlaps under about 0.01 cubic inch are usually hex bores or latches in slots. Look before ignoring them.
+3. Read the "expected by name" list too. Those pairs are sorted by name alone, so a gear buried in the wrong gear lands there. A large volume, or one that grows in a pose, is a real collision until you have looked.
+4. Test removal of the battery and anything serviced between matches, with the access panel open and closed. The closed test should fail; if it passes, the test is not working.
+5. Compare the count of parts in the assembly with the count you meant to insert.
+6. Real overlaps under about 0.01 cubic inch are usually hex bores or latches in slots. Look before ignoring them.
 
 Then check the rules: perimeter, height in every pose, extension, start overhang, weight.
 

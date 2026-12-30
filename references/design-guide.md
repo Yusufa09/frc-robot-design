@@ -66,6 +66,8 @@ What venting did on the worked example, which was about 18 lb under the limit an
 | 6061 hopper sides, 150 lb intake hit | 4.7 lb | 24 to 12 |
 | 6061 main side plates, 150 lb push | 5.8 lb | 12 to 6.7 |
 
+The two 6061 rows were run before `plate_fea.py` moved from a 40 to a 35 ksi yield, and the yield they used was not recorded. If it was 40, multiply them by 0.875. TBD until rerun.
+
 The arms lost most of their strength for less than a pound. If a robot really is overweight, 0.24 in ribs and 0.42 in edges kept the two aluminum plates above 6. Try thinner plate too, since it may save the same weight with less machining.
 
 Intake arms are the first thing to break: check them for a frontal hit, and make spares.

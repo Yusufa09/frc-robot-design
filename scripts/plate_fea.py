@@ -1,11 +1,12 @@
 """In-plane stress check of a flat plate from its real Sketch. Inches, pounds, psi.
 
   from onshape_cad import Sketch; from plate_fea import outline, check
-  check("side plate", outline(my_sketch), thickness=.25, E=1e7, nu=.33, yield_psi=40000,
+  check("side plate", outline(my_sketch), thickness=.25, E=1e7, nu=.33, yield_psi=35000,
         fixed=[(x, y, hole_radius), ...], loads=[(x, y, hole_radius, Fx, Fy), ...])
 
 Covers in-plane loads only: not side hits, buckling, joints or fatigue. Hand-check one part first.
-Typical inputs: 6061-T6 E 1.0e7, nu .33, yield 40000; 7075-T6 E 1.04e7, yield 73000; polycarbonate E 3.4e5, nu .37, yield 9000.
+Typical inputs: 6061-T6 E 1.0e7, nu .33, yield 35000; 7075-T6 E 1.04e7, yield 66000; polycarbonate E 3.4e5, nu .37, yield 9000.
+Yields are the Onshape library values in assets/materials.json. Use the supplier's certificate if you have one.
 Needs numpy, scipy, shapely, gmsh.
 """
 import math

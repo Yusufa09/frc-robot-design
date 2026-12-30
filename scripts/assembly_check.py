@@ -11,6 +11,8 @@ checks.json (inches, degrees):
 rotate_y is positive toward +z for parts on the +x side.
 A step can also use "inside": [[x0,y0,z0],[x1,y1,z1]] to move every body that lies wholly in that box. Use it for
 mechanisms: motors, pulleys and screws have vendor names, so a name pattern alone leaves them behind.
+Pairs that normally touch (EXPECTED below, plus "ignore") are matched by name only, so they can hide a real collision.
+They are listed separately with their volumes: read that list too.
 Needs numpy and manifold3d.
 """
 import base64, json, math, re, sys, time
@@ -103,9 +105,11 @@ def move(parts, steps):
 
 
 def overlaps(parts, ignore=(), tol=.004):
+    """(unexpected, names of parts that could not be checked, expected by name).
+    Rows are (volume, name, name, bounding box, index, index), largest first."""
     rules = EXPECTED + [tuple(x) for x in ignore]
     fine = lambda a, b: any((re.search(x, a, re.I) and re.search(y, b, re.I)) or (re.search(x, b, re.I) and re.search(y, a, re.I)) for x, y in rules)
-    lo, hi = np.array([p[1].min(0) for p in parts]), np.array([p[1].max(0) for p in parts]); C, bad, res = {}, set(), []
+    lo, hi = np.array([p[1].min(0) for p in parts]), np.array([p[1].max(0) for p in parts]); C, bad, res, known = {}, set(), [], []
     def g(i):
         if i not in C:
             C[i] = solid(*parts[i][1:])
@@ -113,12 +117,11 @@ def overlaps(parts, ignore=(), tol=.004):
         return C[i]
     for i in range(len(parts)):
         for q in np.where(((np.minimum(hi[i], hi[i + 1:]) - np.maximum(lo[i], lo[i + 1:])) > .012).all(1))[0] + i + 1:
-            if fine(parts[i][0], parts[q][0]): continue
             A, B = g(i), g(q)
             if A is None or B is None: continue
             X = A ^ B; vol = X.volume()
-            if vol > tol: res.append((round(vol, 3), parts[i][0], parts[q][0], [round(x, 2) for x in X.bounding_box()]))
-    return sorted(res, reverse=True), bad
+            if vol > tol: (known if fine(parts[i][0], parts[q][0]) else res).append((round(vol, 3), parts[i][0], parts[q][0], [round(x, 2) for x in X.bounding_box()], int(i), int(q)))
+    return sorted(res, reverse=True), bad, sorted(known, reverse=True)
 
 
 def blocked(parts, part, to_z, without="$^"):
@@ -136,15 +139,23 @@ def blocked(parts, part, to_z, without="$^"):
     return out
 
 
-def main(path, cfg):
-    P = load(path); base, bad = overlaps(P, cfg.get("ignore", ())); lo, hi = np.min([p[1].min(0) for p in P], 0), np.max([p[1].max(0) for p in P], 0)
-    print(f"{len(P)} bodies, extent {lo.round(2).tolist()} to {hi.round(2).tolist()}"); print("AS DRAWN:", len(base), "overlaps"); [print("  ", *x) for x in base[:40]]
+def show(rows, limit, was={}):
+    for x in rows[:limit]: print("  ", *x[:4], *([f"(was {was[x[4:]]} as drawn)"] if x[4:] in was else []))
+    if len(rows) > limit: print(f"   ... and {len(rows) - limit} smaller")
+
+
+def main(path, cfg, tol=.004):
+    P = load(path); base, bad, known = overlaps(P, cfg.get("ignore", ()), tol); lo, hi = np.min([p[1].min(0) for p in P], 0), np.max([p[1].max(0) for p in P], 0)
+    print(f"{len(P)} bodies, extent {lo.round(2).tolist()} to {hi.round(2).tolist()}"); print("AS DRAWN:", len(base), "overlaps"); show(base, 40)
+    if known: print(f"EXPECTED BY NAME, check the large ones: {len(known)}"); show(known, 20)
     if bad: print("not checked (mesh is not a closed solid):", sorted(bad)[:12])
-    seen = {(x[1], x[2]) for x in base}
+    drawn = {x[4:]: x[0] for x in base + known}; worse = lambda rows: [x for x in rows if x[0] > drawn.get(x[4:], 0) + tol]
     for name, steps in cfg.get("poses", {}).items():
-        Q = move(P, steps); n = sum(any(selected(s, p[0], p[1]) for s in steps) for p in P); r = [x for x in overlaps(Q, cfg.get("ignore", ()))[0] if (x[1], x[2]) not in seen]
+        Q = move(P, steps); n = sum(any(selected(s, p[0], p[1]) for s in steps) for p in P); r, b2, k = overlaps(Q, cfg.get("ignore", ()), tol); r, k = worse(r), worse(k)
         a, b = np.min([p[1].min(0) for p in Q], 0), np.max([p[1].max(0) for p in Q], 0)
-        print(f"POSE {name}: moved {n} parts, {len(r)} new overlaps, extent {a.round(2).tolist()} to {b.round(2).tolist()}"); [print("  ", *x) for x in r[:20]]
+        print(f"POSE {name}: moved {n} parts, {len(r)} new or worse overlaps, extent {a.round(2).tolist()} to {b.round(2).tolist()}"); show(r, 20, drawn)
+        if k: print(f"   expected by name, but new or worse in this pose: {len(k)}"); show(k, 20, drawn)
+        if b2 - bad: print("   not checked (mesh is not a closed solid):", sorted(b2 - bad)[:12])
         if n == 0: print("   WARNING: nothing matched, so this pose proves nothing")
     for name, r in cfg.get("remove", {}).items(): print(f"REMOVE {name}: blocked by", blocked(P, r["part"], r["to_z"], r.get("without", "$^")) or "nothing")
 

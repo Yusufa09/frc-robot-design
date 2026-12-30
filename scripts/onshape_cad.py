@@ -247,7 +247,7 @@ class Assembly:
         return r["featureState"]["featureStatus"], r["feature"]["featureId"]
 
     def group(self, instance_ids, name):
-        """Lock top-level instances together. Cannot reach inside subassemblies: use fasten() there."""
+        """Lock top-level instances together. Cannot reach inside subassemblies: use mate("FASTENED", ...) there."""
         return self._feature({"btType": "BTMMateGroup-65", "featureType": "mateGroup", "name": name, "parameters": [{"btType": "BTMParameterQueryWithOccurrenceList-67", "parameterId": "occurrencesQuery",
                               "queries": [{"btType": "BTMIndividualOccurrenceQuery-626", "path": [i]} for i in instance_ids]}]})
 
