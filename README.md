@@ -18,6 +18,8 @@ Then ask about any FRC robot or mechanism, or type `/frc-robot-design`.
 |---|---|
 | `SKILL.md` | Workflow, key lessons and a completeness checklist |
 | `references/design-guide.md` | Packaging, swerve, motors, belts, materials, venting, ball mechanisms, climbers |
+| `references/subsystems.md` | How to choose each subsystem: use cases, pros and cons, failures and starting numbers from many teams |
+| `references/cad-library.md` | Released robots, CAD and drawings worth studying |
 | `references/verification.md` | How to check a design before building it |
 | `references/onshape-api.md` | Building in Onshape through its API |
 | `references/team-4099.md` | Team 4099's shop limits and design habits |

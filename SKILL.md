@@ -16,18 +16,20 @@ The rules change every season. Take sizes, weights and scoring only from the cur
 
 | Task | Read |
 |---|---|
-| Choosing an archetype, laying out or sizing a mechanism | `references/design-guide.md` |
+| Choosing between types of drivetrain, intake, indexer, shooter, elevator, arm, wrist, end effector or climber | `references/subsystems.md` |
+| Laying out or sizing a mechanism | `references/design-guide.md` |
 | Checking or reviewing any design | `references/verification.md` |
 | Building or editing in Onshape, or finding a purchased part | `references/onshape-api.md` |
 | Anything for Team 4099 | `references/team-4099.md` |
 | Borrowing ideas from top teams | `references/top-teams-2026.md` |
+| Finding a released robot to study | `references/cad-library.md` |
 | A worked example, with what went wrong | `references/case-study-2026.md` |
 
 ## Workflow
 
 1. **Find the constraints first.** Ask for what files cannot tell you: machines, stock, maximum part size, budget, what they already own, and whether some seasons or robots are off limits. Read the team's past robots if they share them.
 2. **Read the manual and field drawings.** Pull out the hard limits (perimeter, height, extension, weight, bumper zone) and the field gaps the robot must fit through. Field geometry often decides the archetype before scoring does.
-3. **Pick a strategy from the points.** Compare points per second for each action, then choose what to give up. Say what the design cannot do.
+3. **Pick a strategy from the points.** Compare points per second for each action, then choose what to give up. Say what the design cannot do. Pick each mechanism from `references/subsystems.md`, starting with the simplest one that does the job.
 4. **Lay out the side view as coordinates.** Place every shaft, roller, motor and belt plane as numbers in one robot coordinate system before drawing anything. Most packaging problems show up here for free.
 5. **Test the risky idea before detailing it.** Game-piece flow and shot geometry can be simulated in minutes. Do this before adding hardware, because it can change the whole layout.
 6. **Build, then check in every position.** See the checklist below.
