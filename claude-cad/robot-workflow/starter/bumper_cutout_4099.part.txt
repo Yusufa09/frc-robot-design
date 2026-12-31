@@ -1,28 +1,37 @@
 partdown 3
-// Team 4099's bumper cutout: the bumper's studs drop into the open slot, and a nut on the robot side holds them.
-// Sizes come from the team's CAD, see references/team-4099.md. z = 0 is the top of the frame tube, y = 0 its outer face,
-// and -Y points out of the robot. The pocket is on the robot side: don't move it to the bumper side.
+// Team 4099's bumper mounting plate, copied size for size from its 2024 CAD ("bumper mounting plates"), which Roadrunner
+// reuses. A 1/4-20 stud on the bumper drops into the open slot, and a flanged nut on the robot side holds it.
+// z = 0 is the top of the frame tube, y = 0 its outer face, and -Y points out of the robot.
 part "25AL - DRIVETRAIN bumper cutout" {
   material "6061-T6"
   color "#c9cdd2"
   made by cnc_router
   param stud_up = 1.25 inch in 1..2 inch "Stud height above the tube"
-  // rough: the width isn't recorded for the team's plate. Make it fit the tube holes and the gussets beside it
-  param wide = 2.5 inch in 1.5..6 inch "Plate width"
+  param wide = 1.70 inch in 1.70..6 inch "Plate width"
   let thick = 0.25 inch
-  let top = stud_up + 0.78 inch
+  let low = -1.85 inch
+  let top = stud_up + 0.75 inch
+  let slot_r = 0.15 inch
+  let flare = 0.25 inch
   // The plate lies flat on the tube's outer face and stands above it.
-  sketch plate_plan on xz { outline = rect(wide, top + 2 inch, center: [0, (top - 2 inch) / 2], corner: 0.125 inch) }
+  sketch plate_plan on xz { outline = rect(wide, top - low, center: [0, (top + low) / 2], corner: 0.25 inch) }
   plate = extrude(plate_plan, thick)
-  // The bumper's stud drops into this slot from above.
-  sketch slot_plan on xz { slot_shape = slot(from: [0, stud_up], to: [0, top + 1 inch], width: 0.30 inch) }
+  // The bumper's stud drops into this slot. Its mouth is flared to guide the stud in.
+  sketch slot_plan on xz {
+    stem = slot(from: [0, stud_up], to: [0, top + 1 inch], width: 2 * slot_r)
+    mouth = rect(2 * (slot_r + flare), flare, center: [0, top - flare / 2])
+    left_round = circle(r: flare, center: [-slot_r - flare, top - flare])
+    right_round = circle(r: flare, center: [slot_r + flare, top - flare])
+    opening = stem + (mouth - left_round - right_round)
+  }
   stud_slot = cut(slot_plan)
-  // The nut and its flange sit in this pocket, on the robot side.
-  sketch pocket_plan on plate.back { pocket_shape = slot(from: [0, stud_up], to: [0, top + 1 inch], width: 0.62 inch) }
+  // The nut sits in this round pocket on the robot side. The metal above it keeps a tightened nut from lifting out.
+  sketch pocket_plan on plate.back { pocket_shape = circle(d: 0.62 inch, center: [0, stud_up]) }
   nut_pocket = cut(pocket_plan, depth: 0.125 inch)
-  // #10 screws into the tube's 1/2 in hole grid.
-  sketch screw_plan on xz { screws = repeat(circle(d: 0.201 inch), at: [[-1 inch, -0.5 inch], [1 inch, -0.5 inch], [-1 inch, -1.5 inch], [1 inch, -1.5 inch]]) }
-  screw_holes = cut(screw_plan)
+  // Nine #10 screws on the tube's 1/2 in hole grid, countersunk on the bumper side.
+  // rough: the angle is worked out from the CAD's 0.04 in depth. A normal 82 degree flat head needs a deeper one
+  let spots = [[-0.5 inch, -0.5 inch], [0, -0.5 inch], [0.5 inch, -0.5 inch], [-0.5 inch, -1 inch], [0, -1 inch], [0.5 inch, -1 inch], [-0.5 inch, -1.5 inch], [0, -1.5 inch], [0.5 inch, -1.5 inch]]
+  screws = hole(plate.front, at: spots, d: 0.196 inch, countersink_d: 0.348 inch, countersink_angle: 120 deg)
   frame mount = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame stud = place(origin: [0, 0, stud_up], z: [0, -1, 0], x: [1, 0, 0])
 }
