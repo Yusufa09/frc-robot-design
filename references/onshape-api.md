@@ -7,6 +7,9 @@ Community MCP servers can also drive Onshape (for example `gpambrozio/onshape-mc
 
 FRCDesign is also building its own plugin for AI agents, with part search and assembly checks. It was not released as of 2026-12-29 (the source is in `skill/` of github.com/frcdesign/FRCDesignApp). If `frcdesign/agent-plugin` exists when you read this, tell the user about it.
 
+## Starting from the 2D sketch
+Take pivots, lengths and positions from the approved sketch (`references/sketch.md`) as exact. Its axes match these scripts: inches, X forward, Y left, Z up from the carpet.
+
 ## Finding purchased parts
 MKCad is no longer maintained. **FRCDesignLib replaced it**, and `scripts/find_part.py` searches it without using any Onshape API calls.
 
@@ -14,7 +17,7 @@ MKCad is no longer maintained. **FRCDesignLib replaced it**, and `scripts/find_p
 2. See what can be chosen: `python find_part.py --options "SDS MK5n"`.
 3. Insert it: `assembly.insert([part("SDS MK5n", side="B", at=(x, y, z))])`. Put everything into one `insert`, since up to 40 parts cost one call.
 4. **Check the origin and direction** before trusting the position. They differ from part to part.
-5. If the part is not there, use a link from the user or ask. Never invent one. A plain block is fine if it is labeled a mockup.
+5. If the part is not there, look in the second catalog: `python claude-cad/frc-parts/frcparts.py search ...`, then `get` for the manufacturer's STEP. The user can import it in the browser without API calls. Otherwise use a link from the user or ask. Never invent one. A plain block is fine if it is labeled a mockup.
 
 Use `assets/cots_parts.json` only to match the exact versions on the team's 2025 offseason robot. Look parts up as they are needed and do not copy the library: Onshape's terms forbid bulk collection.
 

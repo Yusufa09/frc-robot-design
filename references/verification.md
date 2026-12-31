@@ -1,6 +1,6 @@
 # Checking a design
 
-Run these in order. The early ones are cheap and can change everything.
+Run these in order. The early ones are cheap and can change everything. In Claude, use the build's own overlap list, poses, `sim.stress` and measurements in place of `assembly_check.py`, and read `build-claude.md`. The questions are the same.
 
 ## 1. Function, before detailing
 - **Flow:** `ball_flow.py`. Compare designs with the same seeds. If results look too bad, suspect the simulation too: overlapping starting balls and wrong friction both faked failures here. Friction in MuJoCo takes the larger of the two surfaces unless a geom has priority.
@@ -32,5 +32,8 @@ Then check the rules: perimeter, height in every pose, extension, start overhang
 ## 5. Motion
 Drive every joint through its range in the final assembly. Confirm that the right parts moved, in the right direction, that the frame stayed still, and that the limits stop it. A status of OK proves none of this.
 
-## 6. What only a prototype can answer
+## 6. Service and completeness
+Write the steps to take out any single motor, the intake, the battery, the bumpers and a swerve module (`detailing.md`, section 9). Then run the ten-point review in `detailing.md`, section 10, before showing the design.
+
+## 7. What only a prototype can answer
 Ball compression, jamming, shot consistency and grip. Write these as tests with a pass mark, ordered by how much of the robot depends on them.

@@ -1,6 +1,6 @@
 ---
 name: frc-robot-design
-description: Design, CAD, check or review FIRST Robotics Competition (FRC) robots and mechanisms, including swerve drivetrains, intakes, hoppers, indexers, shooters, elevators, arms and climbers. Use this skill whenever the user mentions FRC, a robot for a FIRST season or offseason, game manual strategy, robot archetypes, Onshape for robotics, MKCad, FRCDesignLib, Tube Converter, swerve modules, Kraken motors, belt or gear spacing, or asks to CAD, review, or find problems in a competition robot, even if they only ask about one part. Also use it for anything about Team 4099's robots or design style.
+description: Design, CAD, check or review FIRST Robotics Competition (FRC) robots and mechanisms, including swerve drivetrains, intakes, hoppers, indexers, shooters, elevators, arms and climbers. Use this skill whenever the user mentions FRC, a robot for a FIRST season or offseason, game manual strategy, robot archetypes, Onshape for robotics, MKCad, FRCDesignLib, Tube Converter, swerve modules, Kraken motors, belt or gear spacing, robot wiring, belly pans, a 2D robot sketch, screw threads in printed robot parts, or 3D Builds for a robot, or asks to CAD, review, or find problems in a competition robot, even if they only ask about one part. It builds in Onshape or in Claude, whichever the user picks. Also use it for anything about Team 4099's robots or design style.
 ---
 
 # FRC robot design
@@ -12,14 +12,35 @@ Two kinds of knowledge live here. Keep them apart:
 
 The rules change every season. Take sizes, weights and scoring only from the current manual, never from this skill or memory.
 
+## Onshape or Claude: ask first
+
+This skill can build CAD two ways. **Before making any CAD, ask which one the user wants**, unless they already said, gave an Onshape link, or named 3D Builds:
+
+> Should I build this in **Onshape** (editable by your team, uses your API calls) or in **Claude** (quick, no Onshape calls, reaches Onshape only as a STEP file)?
+
+Say which you'd pick: Claude for concepts, layouts and quick mechanisms, Onshape for the robot the team will cut. Don't ask for a question, a calculation, a review or the 2D sketch, since none of them depends on it. Ask once per project, and don't switch without asking.
+
+| | Onshape | Claude |
+|---|---|---|
+| Guide | `references/onshape-api.md` | `references/build-claude.md` |
+| Purchased parts | `scripts/find_part.py`, then `frcparts.py` for a STEP | `claude-cad/frc-parts/frcparts.py`, then `find_part.py` |
+| Overlaps | `scripts/assembly_check.py` | The build's own overlap list, in every pose |
+
+**Everything else is the same for both**: choosing mechanisms, the 2D sketch, 4099's rules, the buildable check and the completeness check.
+
 ## What to read when
 
 | Task | Read |
 |---|---|
 | Choosing between types of drivetrain, intake, indexer, shooter, elevator, arm, wrist, end effector or climber | `references/subsystems.md` |
 | Laying out or sizing a mechanism | `references/design-guide.md` |
+| Making the 2D sketch the user approves before 3D | `references/sketch.md` |
+| Detailing: fasteners, shafts, pivots, motors, service, review before showing | `references/detailing.md` |
+| Electronics, wires, motor count | `references/wiring.md` |
+| A screw that holds in a 3D print | `references/printed-threads.md` |
 | Checking or reviewing any design | `references/verification.md` |
-| Building or editing in Onshape, or finding a purchased part | `references/onshape-api.md` |
+| Building or editing in Onshape | `references/onshape-api.md` |
+| Building in Claude (3D Builds), or making a web viewer | `references/build-claude.md` |
 | Anything for Team 4099 | `references/team-4099.md` |
 | Borrowing ideas from top teams | `references/top-teams-2026.md` |
 | Finding a released robot to study | `references/cad-library.md` |
@@ -30,9 +51,9 @@ The rules change every season. Take sizes, weights and scoring only from the cur
 1. **Find the constraints first.** Ask for what files cannot tell you: machines, stock, maximum part size, budget, what they already own, and whether some seasons or robots are off limits. Read the team's past robots if they share them.
 2. **Read the manual and field drawings.** Pull out the hard limits (perimeter, height, extension, weight, bumper zone) and the field gaps the robot must fit through. Field geometry often decides the archetype before scoring does.
 3. **Pick a strategy from the points.** Compare points per second for each action, then choose what to give up. Say what the design cannot do. Pick each mechanism from `references/subsystems.md`, starting with the simplest one that does the job.
-4. **Lay out the side view as coordinates.** Place every shaft, roller, motor and belt plane as numbers in one robot coordinate system before drawing anything. Most packaging problems show up here for free.
+4. **Lay it out in 2D and stop for approval.** Place every shaft, roller, motor and belt plane as numbers in one robot coordinate system. For a robot or a mechanism that moves, make the interactive sketch in `references/sketch.md`, and count motors against the cap. Build nothing in 3D until the user says yes, unless they said not to wait. Most packaging problems show up here for free.
 5. **Test the risky idea before detailing it.** Game-piece flow and shot geometry can be simulated in minutes. Do this before adding hardware, because it can change the whole layout.
-6. **Build, then check in every position.** See the checklist below.
+6. **Build, then check in every position**, in the CAD tool the user picked. Detail with `references/detailing.md`, then wire, then pans. See the checklists below.
 7. **Hand over honestly.** List what is not modeled, what is only simulated, and which prototype could still kill the design.
 
 ## Buildable check
@@ -77,6 +98,10 @@ Go through this before calling a robot finished. Each item was missed at least o
 - [ ] Weight includes an allowance for wiring and hardware
 - [ ] Every vented plate has a weight reason; intake and other impact parts are solid
 - [ ] Every custom part passed the buildable check, with its stock and machine listed
+- [ ] Motors are under the season's cap
+- [ ] Every motor has power and signal, with a route for its wires
+- [ ] Any single motor, the intake, the battery and a swerve module come off without removing another mechanism
+- [ ] No stand-in is left, or each is named with its reason
 
 ## Scripts
 
@@ -91,6 +116,8 @@ In `scripts/`. Run them with `scripts/` on the Python path. `frc_math.py`, `find
 | `find_part.py` | Find any part in FRCDesignLib, which replaced MKCad, ready to insert. No API calls |
 | `frc_features.py` | FRCDesign's FeatureScripts: tube, shafts, gears, belts, pulleys, bearing holes, lightening |
 | `onshape_client.py`, `onshape_cad.py` | Build editable features, assemblies and working joints in Onshape |
+
+`claude-cad/` holds the tools for the Claude path: parts, drivetrain, pan, wires, 2D sketch and viewer. The 2D sketch and the parts search also serve Onshape. See `references/build-claude.md`.
 
 ## Reporting
 

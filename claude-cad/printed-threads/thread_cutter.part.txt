@@ -1,0 +1,29 @@
+partdown 2
+part "Thread cutter" {
+  material "PLA"
+  param size: count = 2 in 0..9 "0 #10-24, 1 #10-32, 2 1/4-20, 3 5/16-18, 4 3/8-16, 5 1/2-13, 6 M5, 7 M6, 8 M8, 9 M10"
+  param extra: length = 0 in -0.15..0.3 "Extra offset per side"
+  param len: length = 12 in 2..200 "Thread length"
+  let d = [4.826, 4.826, 6.35, 7.9375, 9.525, 12.7, 5, 6, 8, 10][size]
+  let p = [1.0583333333333331, 0.79375, 1.27, 1.411111111111111, 1.5875, 1.9538461538461538, 0.8, 1, 1.25, 1.5][size]
+  let c = 0.15 + extra
+  let d1 = d - 1.0825318 * p
+  let r_minor = d1 / 2 + c
+  let r_major = d / 2 + c
+  let crest = p / 4 - 2 * c * tan(30 deg)
+  let e = min(0.05, crest / 3)
+  let u_in = r_minor - e
+  let v_in = 3 * p / 8 + c / cos(30 deg) - tan(30 deg) * (u_in - d1 / 2)
+  let v_root = 3 * p / 8 + c / cos(30 deg) - tan(30 deg) * (r_major - d1 / 2)
+  let r_top = r_major + 0.25
+
+  // Bore at the printed minor diameter, one pitch above the surface.
+  sketch bore_plan on xy(p) { disc = circle(r: r_minor) }
+  bore = extrude(bore_plan, len + p, down: true)
+  // 90 degree lead-in.
+  sketch cone_plan on xz { half = polygon([[0, 0.5], [r_top + 0.5, 0.5], [r_top, 0], [r_minor - e, r_minor - e - r_top], [0, r_minor - e - r_top]]) }
+  lead_in = revolve(cone_plan, axis: y)
+  // Right-handed 60 degree groove, wound up from the bottom.
+  sketch groove_plan on xz { tooth = polygon([[u_in, -len - v_in], [r_major, -len - v_root], [r_major, -len + v_root], [u_in, -len + v_in]]) }
+  groove = sweep(groove_plan, along: helix(pitch: p, turns: (len + p) / p))
+}

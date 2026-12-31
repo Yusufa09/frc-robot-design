@@ -6,7 +6,7 @@ Basis for each number is in brackets: **[CAD]** measured from vendor models, **[
 1. Choosing an archetype  2. Packaging  3. Swerve and frame  4. Motors, belts, chain, gears  5. Materials  6. Ball mechanisms  7. Climbers  8. Reference numbers from a champion-level robot
 
 ## 1. Choosing an archetype
-To compare types of mechanism, with what worked and failed for other teams, use `subsystems.md`. This file is for layout and sizing.
+To compare types of mechanism, with what worked and failed for other teams, use `subsystems.md`. This file is for layout and sizing. For fasteners, shafts, pivots and service access, use `detailing.md`.
 - Rank actions by points per second including travel, not by points each.
 - Look for field gaps that force a size: low passages, gaps between climbing uprights, ramps. One such gap can settle height or width.
 - Match the shape to the cycle. If the robot collects facing one way and scores facing the other, putting the intake and shooter on opposite ends lets it do both without turning.

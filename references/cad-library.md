@@ -12,6 +12,7 @@ Opening these through the API costs calls, so prefer the browser. See `onshape-a
 | 7769, 2026 | Simple wide shooter, linear intake and its rack problem | t/521008 |
 | 581, 2026 | Prototype-driven design with an alpha robot | cad.onshape.com/documents/766d37b113335d7a60cc2375 |
 | 955, 2026 | 2026 robot, not reviewed | cad.onshape.com/documents/a4675894b9f574bd65662966 |
+| 1678, 2026 | CAD and code release, with the team's answers on rail wall, X44 against X60 and grip tape | t/521535/1, answers in posts 26 and 37 |
 | 2910, 2026 | First robot against its simpler rebuild | t/521705/1 |
 | 1690, 2026 | Low-friction shooter drives | t/520673/1 |
 | 1690, 2025 | Elevator and placing robot | cad.onshape.com/documents/76609fe05a6594c5f9c4062a |
